@@ -1,0 +1,29 @@
+class Solution {
+private:
+    void dfs(int n, int open, int close, string& cur, vector<string>& res){
+        if (open == close && open == n){
+            res.push_back(cur);
+            return;
+        }
+
+        if (open < n){
+            cur += '(';
+            dfs(n, open + 1, close, cur, res);
+            cur.pop_back();
+        }
+
+        if (close < open){
+            cur += ')';
+            dfs(n, open, close + 1, cur, res);
+            cur.pop_back();
+        }                                                           
+    }
+public:
+    vector<string> generateParenthesis(int n) {
+        vector<string> res;
+        string cur;
+
+        dfs(n, 0, 0, cur, res);
+        return res;
+    }
+};
